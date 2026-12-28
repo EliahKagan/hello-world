@@ -1,0 +1,29 @@
+name: Checkout double-slash
+
+on:
+  push:
+    branches: ['codex/checkout-spellings-01a2bed5']
+
+permissions:
+  contents: read
+
+jobs:
+  v4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: 'actions//checkout@v4'
+        with:
+          persist-credentials: false
+      - name: Verify the checked-out commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+  pinned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: 'actions//checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        with:
+          persist-credentials: false
+      - name: Verify the checked-out commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

@@ -1,6 +1,6 @@
 name: Try to force Node 20
 
-on: [push, pull_request, workflow_dispatch]
+on: [pull_request, workflow_dispatch]
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE20: "true"
