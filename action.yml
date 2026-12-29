@@ -1,0 +1,12 @@
+name: Repository root marker
+description: Return a marker from the action at the workflow repository root.
+outputs:
+  marker:
+    description: Confirms that the root action ran.
+    value: ${{ steps.probe.outputs.marker }}
+runs:
+  using: composite
+  steps:
+    - id: probe
+      shell: bash
+      run: echo 'marker=hello-world-root-01a2bed5' >> "$GITHUB_OUTPUT"

@@ -1,6 +1,6 @@
 name: "Examine BASH_ENV"
 
-on: [push, pull_request, workflow_dispatch]
+on: [pull_request, workflow_dispatch]
 
 jobs:
   examine-bash-env:

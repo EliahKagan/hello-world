@@ -1,0 +1,19 @@
+name: Direct repository root action
+on:
+  push:
+    branches: [codex/checkout-root-01a2bed5]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run the action at the repository root
+        id: root
+        uses: $/
+      - name: Verify the root action output
+        env:
+          MARKER: ${{ steps.root.outputs.marker }}
+        run: test "$MARKER" = hello-world-root-01a2bed5
