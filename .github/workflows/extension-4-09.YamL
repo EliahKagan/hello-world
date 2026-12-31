@@ -1,0 +1,10 @@
+name: "Extension .YamL"
+on:
+  push:
+    branches: ["codex/workflow-extensions-01a2ca5c"]
+permissions: {}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$GITHUB_WORKFLOW_REF"
