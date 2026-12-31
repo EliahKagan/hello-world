@@ -1,0 +1,127 @@
+name: Local action manifest case
+on:
+  push:
+    branches: ["codex/local-action-case-01a2ca5c"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Try action.yml
+        id: c01
+        continue-on-error: true
+        uses: ./cases/c01
+      - name: Try action.YmL
+        id: c02
+        continue-on-error: true
+        uses: ./cases/c02
+      - name: Try action.YML
+        id: c03
+        continue-on-error: true
+        uses: ./cases/c03
+      - name: Try AcTiOn.yml
+        id: c04
+        continue-on-error: true
+        uses: ./cases/c04
+      - name: Try AcTiOn.YmL
+        id: c05
+        continue-on-error: true
+        uses: ./cases/c05
+      - name: Try AcTiOn.YML
+        id: c06
+        continue-on-error: true
+        uses: ./cases/c06
+      - name: Try ACTION.yml
+        id: c07
+        continue-on-error: true
+        uses: ./cases/c07
+      - name: Try ACTION.YmL
+        id: c08
+        continue-on-error: true
+        uses: ./cases/c08
+      - name: Try ACTION.YML
+        id: c09
+        continue-on-error: true
+        uses: ./cases/c09
+      - name: Try action.yaml
+        id: c10
+        continue-on-error: true
+        uses: ./cases/c10
+      - name: Try action.YaMl
+        id: c11
+        continue-on-error: true
+        uses: ./cases/c11
+      - name: Try action.YAML
+        id: c12
+        continue-on-error: true
+        uses: ./cases/c12
+      - name: Try AcTiOn.yaml
+        id: c13
+        continue-on-error: true
+        uses: ./cases/c13
+      - name: Try AcTiOn.YaMl
+        id: c14
+        continue-on-error: true
+        uses: ./cases/c14
+      - name: Try AcTiOn.YAML
+        id: c15
+        continue-on-error: true
+        uses: ./cases/c15
+      - name: Try ACTION.yaml
+        id: c16
+        continue-on-error: true
+        uses: ./cases/c16
+      - name: Try ACTION.YaMl
+        id: c17
+        continue-on-error: true
+        uses: ./cases/c17
+      - name: Try ACTION.YAML
+        id: c18
+        continue-on-error: true
+        uses: ./cases/c18
+      - name: Compare lowercase filesystem lookup with action execution
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          errors=0
+          report() {
+            local id=$1 name=$2 outcome=$3 lookup=no marker=ran_$1 lower
+            lower=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
+            test -f "cases/$id/$name"
+            if test -f "cases/$id/$lower"; then lookup=yes; fi
+            local ran=${!marker:-no}
+            printf '| %s | %s | %s | %s |\n' "$name" "$lookup" "$outcome" "$ran" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ $outcome:$ran != success:yes && $outcome:$ran != failure:no ]]; then errors=1; fi
+            if [[ $name == "$lower" && $ran != yes ]]; then errors=1; fi
+          }
+          echo "| Manifest | Lowercase lookup | Step outcome | Executed |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- | --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "$RUNNER_OS $RUNNER_ARCH"
+          report c01 action.yml "${{ steps.c01.outcome }}"
+          report c02 action.YmL "${{ steps.c02.outcome }}"
+          report c03 action.YML "${{ steps.c03.outcome }}"
+          report c04 AcTiOn.yml "${{ steps.c04.outcome }}"
+          report c05 AcTiOn.YmL "${{ steps.c05.outcome }}"
+          report c06 AcTiOn.YML "${{ steps.c06.outcome }}"
+          report c07 ACTION.yml "${{ steps.c07.outcome }}"
+          report c08 ACTION.YmL "${{ steps.c08.outcome }}"
+          report c09 ACTION.YML "${{ steps.c09.outcome }}"
+          report c10 action.yaml "${{ steps.c10.outcome }}"
+          report c11 action.YaMl "${{ steps.c11.outcome }}"
+          report c12 action.YAML "${{ steps.c12.outcome }}"
+          report c13 AcTiOn.yaml "${{ steps.c13.outcome }}"
+          report c14 AcTiOn.YaMl "${{ steps.c14.outcome }}"
+          report c15 AcTiOn.YAML "${{ steps.c15.outcome }}"
+          report c16 ACTION.yaml "${{ steps.c16.outcome }}"
+          report c17 ACTION.YaMl "${{ steps.c17.outcome }}"
+          report c18 ACTION.YAML "${{ steps.c18.outcome }}"
+          exit "$errors"

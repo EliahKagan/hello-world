@@ -1,0 +1,7 @@
+name: "Test action.yml"
+description: Record that the runner executed this local composite action.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'ran_c01=yes' >> "$GITHUB_ENV"

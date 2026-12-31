@@ -1,0 +1,7 @@
+name: "Test AcTiOn.YAML"
+description: Record that the runner executed this local composite action.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: echo 'ran_c15=yes' >> "$GITHUB_ENV"
